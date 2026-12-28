@@ -1,0 +1,1 @@
+function t(n){const e=()=>{window.removeEventListener("pointerup",e),window.removeEventListener("pointercancel",e),n()};window.addEventListener("pointerup",e),window.addEventListener("pointercancel",e)}export{t as a};
