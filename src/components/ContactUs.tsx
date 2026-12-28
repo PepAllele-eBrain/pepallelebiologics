@@ -213,7 +213,7 @@ function Field({
     <div>
       <div
         className={`relative rounded-2xl border bg-surface transition-colors duration-150 focus-within:border-ink focus-within:bg-raised focus-within:shadow-[inset_0_0_0_1px_var(--ink)] ${
-          error ? "border-ink" : "border-mute hover:border-ink-3"
+          error ? "border-ink" : "border-ink-3 hover:border-ink"
         }`}
       >
         <label
@@ -423,9 +423,9 @@ function SendButton({ status, filled }: { status: Status; filled: readonly boole
       onPointerUp={up}
       onPointerLeave={up}
       onPointerCancel={up}
-      className="press flex min-h-[4.5rem] w-full touch-manipulation items-center justify-between gap-3 overflow-hidden rounded-full bg-fill px-6 text-left text-[1.0625rem] font-medium tracking-[-0.01em] text-on-fill sm:px-8 sm:text-[1.25rem]"
+      className="press flex min-h-[4.5rem] w-full touch-manipulation items-center justify-between gap-3 overflow-hidden rounded-full bg-fill px-5 text-left text-[0.9375rem] min-[24rem]:px-6 min-[24rem]:text-[1.0625rem] font-medium tracking-[-0.01em] text-on-fill sm:px-8 sm:text-[1.25rem]"
     >
-      <span aria-hidden="true" className="grid">
+      <span aria-hidden="true" className="grid min-w-0">
         {STATUSES.map((s) => (
           <StatusLabel key={s} text={LABELS[s]} shown={s === status} />
         ))}
@@ -631,7 +631,7 @@ export default function ContactUs({
 
   return (
     <section id="contact" data-tone="light" className="section">
-      <div className="wrap grid gap-x-[clamp(3rem,8vw,7rem)] gap-y-12 lg:grid-cols-[5fr_7fr] lg:grid-rows-[auto_1fr]">
+      <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-x-[clamp(3rem,8vw,7rem)] gap-y-12 lg:grid-cols-[5fr_7fr] lg:grid-rows-[auto_1fr]">
         <div>
           <h2 className="title">Contact us</h2>
           <div className="mt-8">

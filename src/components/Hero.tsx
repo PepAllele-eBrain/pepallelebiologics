@@ -19,6 +19,10 @@ function describe(dna: readonly Base[], codon: number, touched: boolean) {
       ? `${after} spells ${was}, the ${PEPTIDE[codon]} in our name.`
       : "Our name spells a peptide. Each letter is an amino acid, written in three DNA bases. Turn a wheel to change one.";
   }
+  const stop = CODONS.findIndex((i) => translate(spell(dna, i)) === "*");
+  if (stop !== -1 && stop < codon) {
+    return `${before} became ${after}, but the peptide already ends at the stop signal before it.`;
+  }
   if (letter === "*") {
     return codon === 0
       ? `${after} is a stop signal, so the peptide ends before it begins.`
@@ -195,13 +199,15 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="mt-5 flex min-h-[5.5rem] flex-col items-start justify-between gap-3 sm:min-h-12 sm:flex-row sm:items-center">
+          <div className="mt-5 flex min-h-[8.5rem] flex-col items-start justify-between gap-3 sm:min-h-12 sm:flex-row sm:items-center">
             <p aria-live="polite" className="max-w-[44rem] text-ink-2">
               {capital(describe(dna, codon, touched))}
             </p>
             <button
               type="button"
               onClick={() => {
+                // This button is about to disappear, so hand focus on first.
+                columns.current[codon]?.focus({ preventScroll: true });
                 setDna(WILD_TYPE);
                 setTouched(false);
               }}

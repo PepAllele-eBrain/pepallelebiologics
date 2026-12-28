@@ -220,8 +220,8 @@ export default function Workflow() {
               }
             : {
                 aspectRatio: "1",
-                width: "min(100vw, 40rem)",
-                marginInline: "calc(50% - min(50vw, 20rem))",
+                width: "min(100vw, 36rem)",
+                marginInline: "calc(50% - min(50vw, 18rem))",
                 ...BLEED,
               }
         }
@@ -282,6 +282,9 @@ export default function Workflow() {
               className="[grid-area:1/1]"
               style={{ visibility: i === step ? "visible" : "hidden" }}
             >
+              <p className="small mb-1.5 text-ink-3">
+                Step {i + 1} of {steps.length}
+              </p>
               <h4 className="heading">{s.title}</h4>
               <p className="mt-2.5 text-pretty text-ink-2">{s.text}</p>
             </div>
@@ -296,17 +299,17 @@ export default function Workflow() {
         <div className="flex gap-3 lg:self-start">
           <button
             type="button"
-            className="btn btn-quiet flex-1 disabled:opacity-40 lg:flex-none"
-            disabled={step === 0}
-            onClick={() => go(Math.round(position.target) - 1)}
+            className="btn btn-quiet flex-1 aria-disabled:opacity-40 lg:flex-none"
+            aria-disabled={step === 0}
+            onClick={() => step > 0 && go(Math.round(position.target) - 1)}
           >
             Previous
           </button>
           <button
             type="button"
-            className="btn flex-1 disabled:opacity-40 lg:flex-none"
-            disabled={step === last}
-            onClick={() => go(Math.round(position.target) + 1)}
+            className="btn flex-1 aria-disabled:opacity-40 lg:flex-none"
+            aria-disabled={step === last}
+            onClick={() => step < last && go(Math.round(position.target) + 1)}
           >
             Next
           </button>

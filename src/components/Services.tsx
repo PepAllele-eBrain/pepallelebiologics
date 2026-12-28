@@ -9,7 +9,7 @@ const SOLUTIONS: readonly { subject: string; shown?: ReactNode }[] = [
     subject: "Protein expression and purification (E. coli, yeast, mammalian)",
     shown: (
       <>
-        Protein expression and purification (<i>E. coli</i>, yeast, mammalian)
+        Protein expression and purification (<i className="whitespace-nowrap">E. coli</i>, yeast, mammalian)
       </>
     ),
   },

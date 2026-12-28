@@ -37,7 +37,15 @@ let last = 0;
 function loop(now: number) {
   const dt = Math.min((now - last) / 1000, 1 / 24);
   last = now;
-  for (const tick of [...ticks]) tick(dt, now);
+  for (const tick of [...ticks]) {
+    // One faulty animation must not stop the clock for all the others.
+    try {
+      tick(dt, now);
+    } catch (error) {
+      ticks.delete(tick);
+      reportError(error);
+    }
+  }
   frame = ticks.size ? requestAnimationFrame(loop) : 0;
 }
 

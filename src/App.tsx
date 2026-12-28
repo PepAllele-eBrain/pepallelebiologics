@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import AboutUs from "./components/AboutUs";
@@ -18,6 +18,14 @@ export default function App() {
   const ask = useCallback((subject: string) => {
     setRequest((last) => ({ subject, id: (last?.id ?? 0) + 1 }));
     document.getElementById("contact")?.scrollIntoView();
+  }, []);
+
+  // The sections do not exist yet when the browser first looks for #services.
+  useEffect(() => {
+    if (window.scrollY > 0 || !location.hash) return;
+    document
+      .getElementById(location.hash.slice(1))
+      ?.scrollIntoView({ behavior: "instant" });
   }, []);
 
   return (

@@ -57,6 +57,7 @@ function Scene({ frame }: { frame: Frame }) {
 
   const k = useSpring(REST, (value) => {
     const nodes = layer.current!.children;
+    if (!knob.current || !line.current) return;
     ribbon(value, frame.w, frame.h).forEach((piece, i) => {
       const edges = nodes[i * 2] as SVGPathElement;
       const fill = nodes[i * 2 + 1] as SVGPathElement;
@@ -79,7 +80,7 @@ function Scene({ frame }: { frame: Frame }) {
   });
   const size = useSpring(
     1,
-    (v) => body.current!.setAttribute("transform", `scale(${v.toFixed(4)})`),
+    (v) => body.current?.setAttribute("transform", `scale(${v.toFixed(4)})`),
     { damping: 1, response: 0.2 },
   );
 

@@ -1,5 +1,6 @@
 import { useRef, useState, type ReactNode } from "react";
 import Molecule, { type Allele } from "./about/Molecule";
+import { useTouchDrags } from "../lib/drag";
 import { useInView } from "../lib/hooks";
 
 type Part = "chain" | "branch";
@@ -7,6 +8,7 @@ type Part = "chain" | "branch";
 export default function AboutUs() {
   const figure = useRef<HTMLDivElement>(null);
   const active = useInView(figure);
+  useTouchDrags(figure);
   const [part, setPart] = useState<Part | null>(null);
   const [allele, setAllele] = useState<Allele>("a");
   const swap = () => {

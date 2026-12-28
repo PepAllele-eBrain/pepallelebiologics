@@ -176,7 +176,7 @@ export default function Segmented<T extends string>({
   };
 
   const cell =
-    "flex flex-auto items-center justify-center whitespace-nowrap rounded-full px-3 text-[0.9375rem] font-medium tracking-[-0.01em] sm:px-5";
+    "flex flex-auto items-center justify-center whitespace-nowrap rounded-full px-[clamp(6px,2.6vw,12px)] text-[clamp(12px,3.85vw,15px)] font-medium tracking-[-0.01em] sm:px-5 sm:text-[0.9375rem]";
 
   return (
     <div

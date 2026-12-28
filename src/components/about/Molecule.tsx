@@ -178,7 +178,7 @@ export default function Molecule({ active, allele, part, onSwap }: Props) {
     part === "chain" ? i === BRANCH : part === "branch" ? i !== BRANCH : false;
 
   return (
-    <svg ref={svg} viewBox="96 196 334 612" className="figure drag-both overflow-visible">
+    <svg ref={svg} viewBox="96 196 334 612" className="figure overflow-visible">
       {LOGO_LINKS.map(([a, b], i) => (
         <line
           key={i}
@@ -190,7 +190,7 @@ export default function Molecule({ active, allele, part, onSwap }: Props) {
           stroke={dim(a) || dim(b) ? "var(--mute)" : "var(--ink)"}
         />
       ))}
-      <g {...drag} className="grab">
+      <g {...drag} className="grab drag-both">
         {LOGO_NODES.map(([, , r], i) => (
           <g
             key={i}

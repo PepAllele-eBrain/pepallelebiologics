@@ -86,6 +86,10 @@
     outline: 2px solid var(--ink);
     outline-offset: 3px;
   }
+  /* Keep anything reached by keyboard clear of the floating bar. */
+  :where(main, footer) :where(a, button, input, textarea, [tabindex]) {
+    scroll-margin-block: 6rem 1.5rem;
+  }
   ::selection {
     background: var(--ink);
     color: var(--bg);

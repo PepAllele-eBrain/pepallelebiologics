@@ -68,6 +68,8 @@ function createNetwork(svg: SVGSVGElement): Network {
   let active = true;
   let awake = false;
   let spare = 0;
+  /* Seconds since anything was thrown. See `firm` below. */
+  let free = 0;
 
   const render = () => {
     bodies.forEach((b, i) => {
@@ -116,7 +118,10 @@ function createNetwork(svg: SVGSVGElement): Network {
       force[0].x += ux * f;
       force[0].y += uy * f;
     });
-    // Discs push each other apart instead of overlapping.
+    // Discs push each other apart instead of overlapping. Shortly after a throw
+    // that fades, so two that swapped places can pass on the way home.
+    free = held < 0 && pressed < 0 ? free + dt : 0;
+    const firm = clamp(1.6 - free, 0, 1);
     for (let i = 0; i < bodies.length; i++) {
       for (let j = i + 1; j < bodies.length; j++) {
         const dx = bodies[j].x - bodies[i].x;
@@ -124,7 +129,7 @@ function createNetwork(svg: SVGSVGElement): Network {
         const l = Math.hypot(dx, dy) || 1;
         const gap = l - HOMES[i].r - HOMES[j].r - 6;
         if (gap >= 0) continue;
-        const f = (gap * 1100) / l;
+        const f = (gap * 1100 * firm) / l;
         force[i].x += dx * f;
         force[i].y += dy * f;
         force[j].x -= dx * f;
@@ -283,6 +288,7 @@ function createNetwork(svg: SVGSVGElement): Network {
       }
       bodies[i].vx += vx;
       bodies[i].vy += vy;
+      free = 0;
       wake();
     },
     rest: () => {

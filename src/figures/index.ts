@@ -7,6 +7,7 @@ const files = import.meta.glob<{ default: ComponentType<FigureProps> }>("./*.tsx
 export const FIGURES = Object.fromEntries(
   Object.entries(files).map(([path, load]) => [
     path.replace(/^\.\/|\.tsx$/g, ""),
-    lazy(load),
+    // One quiet retry covers a dropped connection.
+    lazy(() => load().catch(load)),
   ]),
 );

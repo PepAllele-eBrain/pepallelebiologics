@@ -1,5 +1,6 @@
 import {
   Suspense,
+  useCallback,
   useEffect,
   useRef,
   useState,
@@ -7,6 +8,8 @@ import {
   type ReactNode,
 } from "react";
 import data from "./data/courses.json";
+import FigureBoundary from "./FigureBoundary";
+import Plate, { type View } from "./Plate";
 import { FIGURES } from "../figures";
 import { useTouchDrags } from "../lib/drag";
 import { useInView, useMediaQuery } from "../lib/hooks";
@@ -15,12 +18,13 @@ import { SPRING, useSpring } from "../lib/spring";
 type Course = {
   id: string;
   title: string;
-  topics: string[];
+  /** Only what the client has stated for the course. */
+  topics?: string[];
   /** A playable drawing from src/figures, with a line on how to use it. */
   figure?: string;
   hint?: string;
-  /** Otherwise, existing artwork from public/courses. */
-  poster?: string;
+  /** Otherwise, existing artwork from public/courses and places to look. */
+  poster?: { file: string; top: number; views: (View & { label: string })[] };
 };
 const LEVELS: { title: string; level: string; courses: Course[] }[] = data.levels;
 const ALL = LEVELS.flatMap((level) => level.courses);
@@ -29,54 +33,81 @@ const topicText = (topic: string) => (topic === "E. coli" ? <i>E. coli</i> : top
 
 type Ask = { onAsk?: (subject: string) => void };
 
-function Poster({ name, title }: { name: string; title: string }) {
-  const src = `/courses/${name}-embedded-1`;
-  return (
-    <picture>
-      <source type="image/avif" srcSet={`${src}.avif, ${src}@2x.avif 2x`} />
-      <img
-        src={`${src}.webp`}
-        srcSet={`${src}@2x.webp 2x`}
-        alt={`Course poster for ${title}`}
-        className="h-full w-full object-contain grayscale"
-      />
-    </picture>
-  );
-}
-
 /** The playable drawing with its hint, topics and a way to ask about it. */
 function Bench({ course, onAsk, heading }: Ask & { course: Course; heading?: ReactNode }) {
   const stage = useRef<HTMLDivElement>(null);
   const active = useInView(stage);
   useTouchDrags(stage);
+  /* For artwork: which detail the camera is on, or none while exploring. */
+  const [shot, setShot] = useState<{ on: number | null; at: number; visit: number }>({
+    on: 0,
+    at: 0,
+    visit: 0,
+  });
+  const { poster } = course;
   const Figure = course.figure ? FIGURES[course.figure] : undefined;
   return (
     <div>
       <div
         ref={stage}
-        className="aspect-[4/3] w-full overflow-hidden rounded-[1.75rem] bg-surface"
+        className={`aspect-[4/3] w-full overflow-hidden rounded-[1.75rem] bg-surface ${
+          // Its button needs the extra height on a phone.
+          course.figure === "Crispr" ? "max-sm:aspect-square" : ""
+        }`}
       >
         <div key={course.id} className="arrive h-full w-full">
           {Figure && (
-            <Suspense fallback={null}>
-              <Figure active={active} />
-            </Suspense>
+            <FigureBoundary>
+              <Suspense fallback={null}>
+                <Figure active={active} />
+              </Suspense>
+            </FigureBoundary>
           )}
-          {course.poster && <Poster name={course.poster} title={course.title} />}
+          {poster && (
+            <Plate
+              name={poster.file}
+              title={course.title}
+              top={poster.top}
+              view={poster.views[shot.at]}
+              visit={shot.visit}
+              onExplore={() => setShot((now) => ({ ...now, on: null }))}
+            />
+          )}
         </div>
       </div>
       {course.hint && <p className="small mt-3 text-ink-3">{course.hint}</p>}
-      <div className="mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
-        <div className="max-w-md">
+      <div className="mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-5 lg:flex-col lg:items-start">
+        <div className={poster ? "w-full" : "max-w-md"}>
           {heading}
-          <ul aria-label="Topics" className="flex flex-wrap text-ink-2">
-            {course.topics.map((topic, i) => (
-              <li key={topic} className="whitespace-pre">
-                {topicText(topic)}
-                {i < course.topics.length - 1 ? ", " : ""}
-              </li>
-            ))}
-          </ul>
+          {poster && (
+            <div role="group" aria-label="Look closer at" className="flex flex-wrap gap-2">
+              {poster.views.map((view, i) => (
+                <button
+                  key={view.label}
+                  type="button"
+                  aria-pressed={shot.on === i}
+                  onClick={() =>
+                    setShot((now) => ({ on: i, at: i, visit: now.visit + 1 }))
+                  }
+                  className={`press min-h-11 rounded-full px-3.5 text-[0.9375rem] font-medium tracking-[-0.008em] transition-colors duration-150 ${
+                    shot.on === i ? "bg-fill text-on-fill" : "bg-surface text-ink hover:bg-line"
+                  }`}
+                >
+                  {topicText(view.label)}
+                </button>
+              ))}
+            </div>
+          )}
+          {course.topics && (
+            <ul aria-label="Topics" className="flex flex-wrap text-ink-2">
+              {course.topics.map((topic, i, all) => (
+                <li key={topic} className="whitespace-pre">
+                  {topicText(topic)}
+                  {i < all.length - 1 ? ", " : ""}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
         <button
           type="button"
@@ -91,7 +122,16 @@ function Bench({ course, onAsk, heading }: Ask & { course: Course; heading?: Rea
 }
 
 /** Phones: the figure opens inside the list, right under the course you tap. */
-function Drawer({ open, children }: { open: boolean; children: ReactNode }) {
+function Drawer({
+  open,
+  onResize,
+  children,
+}: {
+  open: boolean;
+  /** Called straight after every change of height. */
+  onResize: () => void;
+  children: ReactNode;
+}) {
   const outer = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(open);
@@ -104,6 +144,7 @@ function Drawer({ open, children }: { open: boolean; children: ReactNode }) {
       const full = inner.current?.offsetHeight ?? 0;
       el.style.height = v === 1 ? "auto" : `${Math.max(0, v * full)}px`;
       el.style.opacity = String(Math.min(1, Math.max(0, v)));
+      onResize();
       if (v === 0) setMounted(false);
     },
     SPRING.move,
@@ -123,6 +164,29 @@ export default function Courses({ onAsk }: Ask) {
   const [picked, setPicked] = useState<string | null>(ALL[0].id);
   const current = ALL.find((course) => course.id === picked) ?? ALL[0];
   const tabs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  /* Phones: a drawer closing above must not drag the tapped course away, so
+     the page scrolls to hold it still until the visitor moves it themselves. */
+  const anchor = useRef<{ el: Element; top: number } | null>(null);
+  const hold = useCallback(() => {
+    if (!anchor.current) return;
+    const { el, top } = anchor.current;
+    const drift = el.getBoundingClientRect().top - top;
+    if (Math.abs(drift) > 0.5) window.scrollBy({ top: drift, behavior: "instant" });
+  }, []);
+  useEffect(() => {
+    const letGo = () => {
+      anchor.current = null;
+    };
+    window.addEventListener("pointerdown", letGo);
+    window.addEventListener("wheel", letGo, { passive: true });
+    window.addEventListener("keydown", letGo);
+    return () => {
+      window.removeEventListener("pointerdown", letGo);
+      window.removeEventListener("wheel", letGo);
+      window.removeEventListener("keydown", letGo);
+    };
+  }, []);
 
   /* One solid marker slides through the list to the course you choose. */
   const marker = useRef<HTMLSpanElement>(null);
@@ -242,14 +306,15 @@ export default function Courses({ onAsk }: Ask) {
               className="sticky top-24 col-span-7"
             >
               <Bench
+                key={current.id}
                 course={current}
                 onAsk={onAsk}
-                heading={<h3 className="heading mb-2">{current.title}</h3>}
+                heading={<h3 className="heading mb-3">{current.title}</h3>}
               />
             </div>
           </div>
         ) : (
-          <div className="mt-12">
+          <div className="mt-12 [overflow-anchor:none]">
             {LEVELS.map((level) => (
               <div key={level.title} className="not-first:mt-12">
                 <p className="small mb-2 text-ink-3">
@@ -263,7 +328,11 @@ export default function Courses({ onAsk }: Ask) {
                         <button
                           type="button"
                           aria-expanded={open}
-                          onClick={() => setPicked(open ? null : course.id)}
+                          onClick={(event) => {
+                            const el = event.currentTarget;
+                            anchor.current = { el, top: el.getBoundingClientRect().top };
+                            setPicked(open ? null : course.id);
+                          }}
                           className="flex min-h-16 w-full items-center justify-between gap-4 py-4 text-left text-[1.1875rem] leading-snug font-medium tracking-[-0.014em] active:text-ink-3"
                         >
                           {course.title}
@@ -277,7 +346,7 @@ export default function Courses({ onAsk }: Ask) {
                           </svg>
                         </button>
                       </h3>
-                      <Drawer open={open}>
+                      <Drawer open={open} onResize={hold}>
                         <Bench course={course} onAsk={onAsk} />
                       </Drawer>
                     </div>

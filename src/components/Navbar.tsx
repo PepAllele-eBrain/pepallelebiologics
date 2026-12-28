@@ -50,6 +50,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const wide = useMediaQuery("(min-width: 60rem)");
   const shown = open && !wide;
+  if (wide && open) setOpen(false);
 
   /* Desktop: one marker glides between links instead of each fading alone. */
   const row = useRef<HTMLUListElement>(null);
@@ -148,7 +149,14 @@ export default function Navbar() {
   });
 
   return (
-    <header data-tone={tone} className="fixed inset-x-0 top-0 z-50 !bg-transparent">
+    <header
+      data-tone={tone}
+      onBlur={(event) => {
+        const next = event.relatedTarget;
+        if (shown && next && !event.currentTarget.contains(next)) close(false);
+      }}
+      className="fixed inset-x-0 top-0 z-50 !bg-transparent"
+    >
       <a
         href="#about"
         className="btn absolute top-3 left-1/2 z-10 -translate-x-1/2 -translate-y-24 focus:translate-y-0"
@@ -158,7 +166,8 @@ export default function Navbar() {
       <div
         ref={scrim}
         aria-hidden="true"
-        onPointerDown={() => close(false)}
+        // On click, not press, so the same tap cannot reach what is underneath.
+        onClick={() => close(false)}
         style={{ opacity: 0 }}
         className={`fixed inset-0 bg-black/40 ${shown ? "" : "pointer-events-none"}`}
       />
@@ -230,14 +239,14 @@ export default function Navbar() {
           style={{ visibility: "hidden", transformOrigin: "calc(100% - 3rem) 0" }}
           className="absolute inset-x-[clamp(1.25rem,4vw,2.5rem)] top-[5.25rem] touch-none rounded-[1.5rem] bg-raised p-2 text-ink shadow-(--shadow) select-none min-[60rem]:hidden"
         >
-          <ul>
+          <ul className="[@media(max-height:30rem)]:grid [@media(max-height:30rem)]:grid-cols-2">
             {LINKS.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
                   draggable={false}
                   onClick={() => close(false)}
-                  className="flex min-h-14 items-center rounded-2xl px-4 text-xl font-semibold tracking-[-0.015em] active:bg-ink/10"
+                  className="flex min-h-14 items-center rounded-2xl px-4 [@media(max-height:30rem)]:min-h-11 text-xl font-semibold tracking-[-0.015em] active:bg-ink/10"
                 >
                   {link.label}
                 </a>
@@ -247,7 +256,7 @@ export default function Navbar() {
           <a
             href="mailto:info@pepallelebiologics.com"
             draggable={false}
-            className="flex min-h-14 items-center rounded-2xl px-4 text-ink-2 active:bg-ink/10"
+            className="flex min-h-14 items-center rounded-2xl px-4 [@media(max-height:30rem)]:min-h-11 text-ink-2 active:bg-ink/10"
           >
             info@pepallelebiologics.com
           </a>
