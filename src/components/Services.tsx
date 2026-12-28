@@ -1,90 +1,56 @@
-export default function Services() {
-    return (
-        <section
-            id="services"
-            className="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 py-12 text-gray-800"
-        >
-            {/* Heading */}
-            <h2 className="text-3xl font-bold text-center mb-8">Our Services</h2>
+import { type ReactNode } from "react";
+import Workflow from "./services/Workflow";
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 text-gray-800 leading-relaxed text-justify">
-                <p className="mb-4">
-                    We provide end-to-end scientific solutions that help startups, biotech firms, and
-                    researchers move faster from idea to innovation.
-                </p>
+const SOLUTIONS: readonly { subject: string; shown?: ReactNode }[] = [
+  { subject: "Gene cloning in standard or custom vectors" },
+  { subject: "Vector design for transient and stable expression" },
+  { subject: "Site-directed mutagenesis" },
+  {
+    subject: "Protein expression and purification (E. coli, yeast, mammalian)",
+    shown: (
+      <>
+        Protein expression and purification (<i>E. coli</i>, yeast, mammalian)
+      </>
+    ),
+  },
+  { subject: "Assay development and optimization" },
+  { subject: "Advisory support to optimize workflows and experimental methods" },
+];
 
-                <h3 className="text-2xl font-semibold mb-3 text-left">
-                    Molecular Biology Solutions
-                </h3>
-                <ul className="list-disc pl-6 space-y-1 mb-6 text-[15px]">
-                    <li>Gene cloning in standard or custom vectors</li>
-                    <li>Vector design for transient and stable expression</li>
-                    <li>Site-directed mutagenesis</li>
-                    <li>Protein expression and purification (E. coli, yeast, mammalian)</li>
-                    <li>Assay development and optimization</li>
-                    <li>Advisory support to optimize workflows and experimental methods</li>
-                </ul>
+export default function Services({ onAsk }: { onAsk?: (subject: string) => void }) {
+  return (
+    <section id="services" data-tone="dark" className="section overflow-x-clip">
+      <div className="wrap">
+        <h2 className="title">Our services</h2>
+        <p className="lede mt-5 max-w-[44rem] text-ink-2">
+          We provide end-to-end scientific solutions that help startups, biotech firms, and
+          researchers move faster from idea to innovation.
+        </p>
 
-                {/* <h3 className="text-2xl font-semibold mb-3 text-left">
-                    Biosimilar Testing Services
-                </h3>
-                <p className="mb-3 text-[15px]">
-                    Ensure accuracy and compliance with our advanced biosimilar testing services:
-                </p>
-                <ul className="list-disc pl-6 space-y-1 text-[15px]">
-                    <li>Method development & validation</li>
-                    <li>Sample analysis with comparison reports</li>
-                    <li>SOPs aligned with regulatory standards</li>
-                    <li>Advanced analytical capabilities</li>
-                </ul> */}
-            </div>
+        <div className="mt-16 lg:mt-24">
+          <h3 className="heading">Molecular Biology Solutions</h3>
+          <ul className="mt-6 grid lg:mt-8 lg:grid-cols-2 lg:gap-x-12">
+            {SOLUTIONS.map(({ subject, shown }) => (
+              <li key={subject} className="border-t border-line">
+                <button
+                  type="button"
+                  onClick={() => onAsk?.(subject)}
+                  className="press group flex h-full min-h-18 w-full items-center justify-between gap-6 py-5 text-left text-[1.1875rem] leading-snug tracking-[-0.012em] lg:min-h-24 lg:text-[1.375rem]"
+                >
+                  <span className="text-pretty">{shown ?? subject}</span>
+                  <span className="shrink-0 border-b border-mute text-[1.0625rem] text-ink-2 group-hover:border-ink group-hover:text-ink group-active:border-ink group-active:text-ink">
+                    Ask
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-
-            {/* Gene Cloning Workflow (SVG 1) */}
-            <div className="mt-10">
-                <div className="-mx-4 sm:mx-0">
-                    <picture>
-                        <source
-                            type="image/avif"
-                            srcSet="/services/service1-embedded-1.avif, /services/service1-embedded-1@2x.avif 2x"
-                        />
-                        <source
-                            type="image/webp"
-                            srcSet="/services/service1-embedded-1.webp, /services/service1-embedded-1@2x.webp 2x"
-                        />
-                        <img
-                            src="/services/service1.svg"
-                            alt="Gene Cloning Consulting Workflow"
-                            className="w-full h-auto"
-                            loading="lazy"
-                            decoding="async"
-                        />
-                    </picture>
-                </div>
-            </div>
-
-            {/* Site-Directed Mutagenesis Workflow (SVG 2) */}
-            <div className="mt-16">
-                <div className="-mx-4 sm:mx-0">
-                    <picture>
-                        <source
-                            type="image/avif"
-                            srcSet="/services/service2-embedded-1.avif, /services/service2-embedded-1@2x.avif 2x"
-                        />
-                        <source
-                            type="image/webp"
-                            srcSet="/services/service2-embedded-1.webp, /services/service2-embedded-1@2x.webp 2x"
-                        />
-                        <img
-                            src="/services/service2.svg"
-                            alt="Site-directed mutagenesis consulting workflow"
-                            className="w-full h-auto"
-                            loading="lazy"
-                            decoding="async"
-                        />
-                    </picture>
-                </div>
-            </div>
-        </section>
-    );
+        <div className="mt-20 lg:mt-32">
+          <Workflow />
+        </div>
+      </div>
+    </section>
+  );
 }

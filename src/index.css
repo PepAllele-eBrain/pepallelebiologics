@@ -1,75 +1,299 @@
 @import "tailwindcss";
-/* 
+@import "@fontsource-variable/inter/opsz.css";
+
+/* Monochrome. Hierarchy comes from value, weight and space, never hue.
+   Every tone below is a true neutral. */
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --bg: #ffffff;
+  --surface: #f3f3f3;
+  --raised: #ffffff;
+  --ink: #0a0a0a;
+  --ink-2: #4d4d4d;
+  --ink-3: #666666;
+  --line: #d6d6d6;
+  --mute: #b4b4b4;
+  --fill: #0a0a0a;
+  --on-fill: #ffffff;
+  --material: rgb(255 255 255 / 0.72);
+  --material-edge: rgb(0 0 0 / 0.08);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px -12px rgb(0 0 0 / 0.18);
+  color-scheme: light;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+[data-tone="dark"] {
+  --bg: #000000;
+  --surface: #141414;
+  --raised: #1f1f1f;
+  --ink: #f5f5f5;
+  --ink-2: #adadad;
+  --ink-3: #8f8f8f;
+  --line: #333333;
+  --mute: #5c5c5c;
+  --fill: #f5f5f5;
+  --on-fill: #0a0a0a;
+  --material: rgb(20 20 20 / 0.66);
+  --material-edge: rgb(255 255 255 / 0.12);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -12px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
 }
 
-a:hover {
-  color: #535bf2;
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-mute: var(--mute);
+  --color-fill: var(--fill);
+  --color-on-fill: var(--on-fill);
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Inter Variable", system-ui, sans-serif;
 }
 
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  [data-tone] {
+    background: var(--bg);
+    color: var(--ink);
+  }
+  button,
+  [role="button"],
+  [role="tab"],
+  [role="slider"] {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--ink);
+    color: var(--bg);
+  }
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+  .section {
+    padding-block: clamp(5rem, 11vw, 9rem);
+  }
+
+  /* Tracking tightens and leading closes as type grows. */
+  .display {
+    font-size: clamp(2.5rem, 6.2vw, 5rem);
+    line-height: 1.03;
+    letter-spacing: -0.034em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .title {
+    font-size: clamp(2rem, 4.2vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.028em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .heading {
+    font-size: clamp(1.375rem, 2vw, 1.625rem);
+    line-height: 1.22;
+    letter-spacing: -0.018em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .lede {
+    font-size: clamp(1.1875rem, 1.8vw, 1.4375rem);
+    line-height: 1.42;
+    letter-spacing: -0.012em;
+    text-wrap: pretty;
+  }
+  .small {
+    font-size: 0.875rem;
+    line-height: 1.45;
+    letter-spacing: 0.002em;
+  }
+
+  /* Feedback lands on press, not release. */
+  .press {
+    transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .press:active {
+    transform: scale(0.97);
+    transition-duration: 60ms;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--on-fill);
+    font-weight: 500;
+    letter-spacing: -0.008em;
+    transition:
+      transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 160ms ease;
+  }
+  .btn:active {
+    transform: scale(0.97);
+    transition-duration: 60ms;
+  }
+  .btn-quiet {
+    background: transparent;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--mute);
+  }
+  @media (hover: hover) {
+    .btn:hover {
+      opacity: 0.86;
+    }
+    .btn-quiet:hover {
+      opacity: 1;
+      background: var(--surface);
+    }
+  }
+
+  .material {
+    background: var(--material);
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
+    box-shadow:
+      inset 0 0 0 1px var(--material-edge),
+      var(--shadow);
+  }
+
+  /* Figures: line drawings that take their value from the current tone. */
+  .figure {
+    display: block;
+    width: 100%;
+    height: 100%;
+    user-select: none;
+    -webkit-user-select: none;
+    font-family: var(--font-sans);
+  }
+  .figure text {
+    fill: var(--ink-2);
+    font-size: 11px;
+    letter-spacing: 0.01em;
+  }
+  .grab {
+    cursor: grab;
+  }
+  .grab:active {
+    cursor: grabbing;
+  }
+  .drag-x {
+    touch-action: pan-y;
+  }
+  .drag-y {
+    touch-action: pan-x;
+  }
+  .drag-both {
+    touch-action: none;
+  }
+  /* SVG elements get a drawn focus ring, since outline is unreliable there. */
+  .figure [tabindex]:focus:not(:focus-visible) {
+    outline: none;
+  }
+  .figure [tabindex]:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .press:active,
+  .btn:active {
+    transform: none;
+    opacity: 0.7;
+  }
 }
 
-button:hover {
-  border-color: #646cff;
+@media (prefers-reduced-transparency: reduce) {
+  .material {
+    background: var(--raised);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
+@media (prefers-contrast: more) {
   :root {
-    color: #213547;
-    background-color: #ffffff;
+    --ink-2: #1f1f1f;
+    --ink-3: #333333;
+    --line: #6b6b6b;
+    --mute: #595959;
+    --material: rgb(255 255 255 / 0.97);
+    --material-edge: #000000;
   }
+  [data-tone="dark"] {
+    --ink-2: #e6e6e6;
+    --ink-3: #d0d0d0;
+    --line: #969696;
+    --mute: #a6a6a6;
+    --material: rgb(0 0 0 / 0.97);
+    --material-edge: #ffffff;
+  }
+}
 
-  a:hover {
-    color: #747bff;
+@layer components {
+  /* A changed amino acid keeps its shape but loses its substance. */
+  .outlined {
+    -webkit-text-stroke: 0.045em currentColor;
+    -webkit-text-fill-color: var(--bg);
+    /* Fill last, so the font's overlapping contours stay hidden. */
+    paint-order: stroke fill;
   }
+}
 
-  button {
-    background-color: #f9f9f9;
+@layer components {
+  .arrive {
+    animation: arrive 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-} */
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: scale(0.985);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes arrive {
+    from {
+      opacity: 0;
+    }
+  }
+}

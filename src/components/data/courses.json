@@ -1,53 +1,118 @@
 {
     "levels": [
         {
-            "title": "Core Scientific Foundations (Basic Level)",
+            "title": "Core Scientific Foundations",
+            "level": "Basic level",
             "courses": [
                 {
+                    "id": "alignment",
                     "title": "Basics of Bioinformatics",
-                    "image": "basics-of-bioinformatics.svg"
+                    "figure": "Alignment",
+                    "hint": "Slide the lower sequence until the bases line up.",
+                    "topics": [
+                        "Sequence alignment",
+                        "Phylogenetic trees",
+                        "FASTA files"
+                    ]
                 },
                 {
+                    "id": "plasmid",
                     "title": "Genetic Engineering",
-                    "image": "genetic-engineering.svg"
+                    "figure": "Plasmid",
+                    "hint": "Drag the gene into the gap, then spin the plasmid.",
+                    "topics": [
+                        "Primer and vector designing",
+                        "Gene cloning",
+                        "PCR techniques",
+                        "SDS-PAGE",
+                        "Western blotting",
+                        "Protein purification"
+                    ]
                 },
                 {
+                    "id": "crispr",
                     "title": "CRISPR/Cas9 – Practical for Beginners",
-                    "image": "crispr-cas9-beginners.svg"
+                    "figure": "Crispr",
+                    "hint": "Move Cas9 along the DNA to find its target, then cut.",
+                    "topics": [
+                        "In silico, step by step, hands-on"
+                    ]
                 }
             ]
         },
         {
-            "title": "Specialized Technical Expertise (Advanced Level)",
+            "title": "Specialized Technical Expertise",
+            "level": "Advanced level",
             "courses": [
                 {
+                    "id": "molecular-docking-drug-design",
                     "title": "Molecular Docking & Drug Design",
-                    "image": "molecular-docking-drug-design.svg"
+                    "poster": "molecular-docking-drug-design",
+                    "topics": [
+                        "Protein–drug docking",
+                        "Hydrogen bonds",
+                        "Hydrophobic contacts",
+                        "Docking scores"
+                    ]
                 },
                 {
+                    "id": "protein-expression-systems",
                     "title": "Protein Expression & Production Systems",
-                    "image": "protein-expression-systems.svg"
+                    "poster": "protein-expression-systems",
+                    "topics": [
+                        "E. coli",
+                        "Yeast cells",
+                        "Insect cells",
+                        "CHO cells",
+                        "HEK cells"
+                    ]
                 },
                 {
+                    "id": "immunoinformatics",
                     "title": "Immunology and Immunoinformatics",
-                    "image": "immunoinformatics.svg"
+                    "poster": "immunoinformatics",
+                    "topics": [
+                        "Epitope prediction",
+                        "T-cell and B-cell epitopes",
+                        "MHC–peptide complexes"
+                    ]
                 }
             ]
         },
         {
-            "title": "High-End Research Proficiencies (Expert Level)",
+            "title": "High-End Research Proficiencies",
+            "level": "Expert level",
             "courses": [
                 {
+                    "id": "dynamics",
                     "title": "Protein Molecular Dynamics Simulation",
-                    "image": "protein-molecular-dynamics.svg"
+                    "figure": "Dynamics",
+                    "hint": "Grab the protein and pull. Turn up the heat.",
+                    "topics": [
+                        "Energy over time",
+                        "RMSD"
+                    ]
                 },
                 {
+                    "id": "antibody",
                     "title": "Monoclonal Antibody Designing",
-                    "image": "monoclonal-antibody-designing.svg"
+                    "figure": "Antibody",
+                    "hint": "Swing the arms to catch the antigen.",
+                    "topics": [
+                        "In silico approaches"
+                    ]
                 },
                 {
+                    "id": "spectra",
                     "title": "Biosimilar Characterization Techniques",
-                    "image": "biosimilars.svg"
+                    "figure": "Spectra",
+                    "hint": "Lay the biosimilar trace over the reference.",
+                    "topics": [
+                        "NMR",
+                        "Circular dichroism",
+                        "FTIR",
+                        "Mass spectrometry"
+                    ]
                 }
             ]
         }
