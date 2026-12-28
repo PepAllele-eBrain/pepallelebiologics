@@ -23,8 +23,8 @@ type Course = {
   /** A playable drawing from src/figures, with a line on how to use it. */
   figure?: string;
   hint?: string;
-  /** Otherwise, existing artwork from public/courses and places to look. */
-  poster?: { file: string; top: number; views: (View & { label: string })[] };
+  /** Otherwise, still artwork from public/courses and places to look. */
+  poster?: { file: string; views: (View & { label: string })[] };
 };
 const LEVELS: { title: string; level: string; courses: Course[] }[] = data.levels;
 const ALL = LEVELS.flatMap((level) => level.courses);
@@ -67,7 +67,6 @@ function Bench({ course, onAsk, heading }: Ask & { course: Course; heading?: Rea
             <Plate
               name={poster.file}
               title={course.title}
-              top={poster.top}
               view={poster.views[shot.at]}
               visit={shot.visit}
               onExplore={() => setShot((now) => ({ ...now, on: null }))}
