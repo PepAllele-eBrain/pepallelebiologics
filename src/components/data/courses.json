@@ -1,53 +1,193 @@
 {
     "levels": [
         {
-            "title": "Core Scientific Foundations (Basic Level)",
+            "title": "Core Scientific Foundations",
+            "level": "Basic level",
             "courses": [
                 {
+                    "id": "alignment",
                     "title": "Basics of Bioinformatics",
-                    "image": "basics-of-bioinformatics.svg"
+                    "figure": "Alignment",
+                    "hint": "Slide the lower sequence until the bases line up."
                 },
                 {
+                    "id": "plasmid",
                     "title": "Genetic Engineering",
-                    "image": "genetic-engineering.svg"
+                    "figure": "Plasmid",
+                    "hint": "Drag the gene into the gap, then spin the plasmid.",
+                    "topics": [
+                        "Primer and vector designing",
+                        "Gene cloning",
+                        "PCR techniques",
+                        "SDS-PAGE",
+                        "Western blotting",
+                        "Protein purification"
+                    ]
                 },
                 {
+                    "id": "crispr",
                     "title": "CRISPR/Cas9 – Practical for Beginners",
-                    "image": "crispr-cas9-beginners.svg"
+                    "figure": "Crispr",
+                    "hint": "Move Cas9 along the DNA to find its target, then cut.",
+                    "topics": [
+                        "In silico, step by step, hands-on"
+                    ]
                 }
             ]
         },
         {
-            "title": "Specialized Technical Expertise (Advanced Level)",
+            "title": "Specialized Technical Expertise",
+            "level": "Advanced level",
             "courses": [
                 {
+                    "id": "molecular-docking-drug-design",
                     "title": "Molecular Docking & Drug Design",
-                    "image": "molecular-docking-drug-design.svg"
+                    "hint": "Drag to look around, or choose a detail.",
+                    "poster": {
+                        "file": "molecular-docking-drug-design",
+                        "top": 0.135,
+                        "views": [
+                            {
+                                "label": "Protein–drug docking",
+                                "x": 0.5,
+                                "y": 0.49,
+                                "zoom": 1
+                            },
+                            {
+                                "label": "Hydrogen bonds",
+                                "x": 0.36,
+                                "y": 0.61,
+                                "zoom": 1.5
+                            },
+                            {
+                                "label": "Hydrophobic contacts",
+                                "x": 0.45,
+                                "y": 0.735,
+                                "zoom": 1.6
+                            },
+                            {
+                                "label": "Docking scores",
+                                "x": 0.8,
+                                "y": 0.32,
+                                "zoom": 2
+                            }
+                        ]
+                    }
                 },
                 {
+                    "id": "protein-expression-systems",
                     "title": "Protein Expression & Production Systems",
-                    "image": "protein-expression-systems.svg"
+                    "hint": "Drag to look around, or choose a detail.",
+                    "poster": {
+                        "file": "protein-expression-systems",
+                        "top": 0.3,
+                        "views": [
+                            {
+                                "label": "All systems",
+                                "x": 0.5,
+                                "y": 0.58,
+                                "zoom": 1
+                            },
+                            {
+                                "label": "E. coli",
+                                "x": 0.24,
+                                "y": 0.46,
+                                "zoom": 1.8
+                            },
+                            {
+                                "label": "Yeast cells",
+                                "x": 0.77,
+                                "y": 0.62,
+                                "zoom": 2.1
+                            },
+                            {
+                                "label": "Insect cells",
+                                "x": 0.5,
+                                "y": 0.61,
+                                "zoom": 1.75
+                            },
+                            {
+                                "label": "CHO cells",
+                                "x": 0.74,
+                                "y": 0.42,
+                                "zoom": 2
+                            },
+                            {
+                                "label": "HEK cells",
+                                "x": 0.36,
+                                "y": 0.83,
+                                "zoom": 1.7
+                            }
+                        ]
+                    }
                 },
                 {
+                    "id": "immunoinformatics",
                     "title": "Immunology and Immunoinformatics",
-                    "image": "immunoinformatics.svg"
+                    "hint": "Drag to look around, or choose a detail.",
+                    "poster": {
+                        "file": "immunoinformatics",
+                        "top": 0,
+                        "views": [
+                            {
+                                "label": "Overview",
+                                "x": 0.5,
+                                "y": 0.52,
+                                "zoom": 1
+                            },
+                            {
+                                "label": "Epitope prediction",
+                                "x": 0.4,
+                                "y": 0.42,
+                                "zoom": 1.8
+                            },
+                            {
+                                "label": "T-cell and B-cell epitopes",
+                                "x": 0.36,
+                                "y": 0.83,
+                                "zoom": 1.6
+                            },
+                            {
+                                "label": "MHC–peptide complexes",
+                                "x": 0.74,
+                                "y": 0.53,
+                                "zoom": 1.6
+                            }
+                        ]
+                    }
                 }
             ]
         },
         {
-            "title": "High-End Research Proficiencies (Expert Level)",
+            "title": "High-End Research Proficiencies",
+            "level": "Expert level",
             "courses": [
                 {
+                    "id": "dynamics",
                     "title": "Protein Molecular Dynamics Simulation",
-                    "image": "protein-molecular-dynamics.svg"
+                    "figure": "Dynamics",
+                    "hint": "Grab the protein and pull. Turn up the heat."
                 },
                 {
+                    "id": "antibody",
                     "title": "Monoclonal Antibody Designing",
-                    "image": "monoclonal-antibody-designing.svg"
+                    "figure": "Antibody",
+                    "hint": "Swing the arms to catch the antigen.",
+                    "topics": [
+                        "In silico approaches"
+                    ]
                 },
                 {
+                    "id": "spectra",
                     "title": "Biosimilar Characterization Techniques",
-                    "image": "biosimilars.svg"
+                    "figure": "Spectra",
+                    "hint": "Lay the biosimilar trace over the reference.",
+                    "topics": [
+                        "NMR",
+                        "Circular dichroism",
+                        "FTIR",
+                        "Mass spectrometry"
+                    ]
                 }
             ]
         }

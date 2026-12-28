@@ -1,42 +1,71 @@
+import { useRef, useState, type ReactNode } from "react";
+import Molecule, { type Allele } from "./about/Molecule";
+import { useTouchDrags } from "../lib/drag";
+import { useInView } from "../lib/hooks";
+
+type Part = "chain" | "branch";
+
 export default function AboutUs() {
+  const figure = useRef<HTMLDivElement>(null);
+  const active = useInView(figure);
+  useTouchDrags(figure);
+  const [part, setPart] = useState<Part | null>(null);
+  const [allele, setAllele] = useState<Allele>("a");
+  const swap = () => {
+    setPart("branch");
+    setAllele((now) => (now === "a" ? "b" : "a"));
+  };
+
+  /* The two halves of the name are controls for the drawing beside them. */
+  const word = (which: Part, children: ReactNode) => (
+    <button
+      type="button"
+      aria-pressed={part === which}
+      onClick={() => {
+        if (which === "branch") swap();
+        else setPart((now) => (now === "chain" ? null : "chain"));
+      }}
+      className={`press rounded-lg px-2 leading-[1.2] font-semibold transition-colors duration-150 ${
+        part === which ? "bg-fill text-on-fill" : "bg-surface text-ink hover:bg-line"
+      }`}
+    >
+      {children}
+    </button>
+  );
+
   return (
+    <section id="about" data-tone="light" className="section">
+      <div className="wrap grid items-center gap-x-16 gap-y-12 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <h2 className="title">About us</h2>
+          <p className="mt-8 text-[clamp(1.5rem,2.7vw,2.125rem)] leading-[1.38] font-medium tracking-[-0.02em] text-pretty">
+            At Pep Allele Biologics, {word("chain", "Pep")} reflects peptides and{" "}
+            {word("branch", "Allele")} represents genetic diversity, together
+            symbolizing our mission to decode life at the molecular level.
+          </p>
+          <div className="mt-10 grid gap-x-10 gap-y-5 text-ink-2 sm:grid-cols-2">
+            <p>
+              We simplify complex biology through bioinformatics, molecular
+              biology, and biophysical insights, empowering the next generation
+              to explore DNA, RNA, and protein science with confidence.
+            </p>
+            <p>
+              Founded by IIT Bombay researchers, our team blends academic
+              expertise and real-world experience to make biology data-driven,
+              accessible, and inspiring.
+            </p>
+          </div>
+        </div>
 
-    <section id="about" className="scroll-mt-20 max-w-7xl mx-auto px-4 py-10 sm:px-6 text-gray-800 leading-relaxed text-justify">
-      {/* --- About Us --- */}
-      <h2 className="text-3xl text-left font-bold mb-8">About us</h2>
-
-      <p className="mb-4">
-        At Pep Allele Biologics, <span className="italic">“Pep”</span> reflects
-        peptides and <span className="italic">“Allele”</span> represents genetic
-        diversity, together symbolizing our mission to decode life at the
-        molecular level.
-      </p>
-
-      <p className="mb-4">
-        We simplify complex biology through bioinformatics, molecular biology,
-        and biophysical insights, empowering the next generation to explore DNA,
-        RNA, and protein science with confidence.
-      </p>
-
-      <p>
-        Founded by IIT Bombay researchers, our team blends academic expertise
-        and real-world experience to make biology data-driven, accessible, and
-        inspiring.
-      </p>
-
-      {/* --- Divider Space --- */}
-      <div className="mt-12 "></div>
-
-      {/* --- Biotech Skills Section --- */}
-      <div className="mt-10 text-left">
-        <h3 className="text-3xl font-bold mb-3">
-          All the biotech skills you need in one place
-        </h3>
-        <p className="text-gray-600 text-base leading-relaxed">
-          Gain essential knowledge and hands-on expertise to advance your career
-          in life sciences with PEP Allele Education.
-        </p>
+        <div ref={figure} className="lg:col-span-5">
+          <div className="mx-auto h-[min(34rem,120vw)] max-w-sm">
+            <Molecule active={active} allele={allele} part={part} onSwap={swap} />
+          </div>
+          <p className="small mt-4 text-center text-ink-3">
+            Pull any part of our logo. Tap the branch to swap its allele.
+          </p>
+        </div>
       </div>
-    </section >
+    </section>
   );
 }
